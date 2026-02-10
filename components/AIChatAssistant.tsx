@@ -3,6 +3,7 @@ import { Sparkles, Plus, Mic, ArrowUp, Layout, Image as ImageIcon, Loader2, Chec
 import { generateInvoiceFromPrompt } from '../services/geminiService';
 import { StorageService } from '../services/storageService';
 import { InvoiceData } from '../types';
+import { GradientText } from './ui/gradient-text';
 
 interface AIChatAssistantProps {
   onInvoiceGenerated: (data: InvoiceData) => void;
@@ -74,25 +75,25 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
 
   return (
     <div className="w-full flex flex-col items-center justify-center space-y-12 py-10">
-      {/* "New" Badge */}
+      {/* "New" Badge - Emerald */}
       <div className="flex items-center gap-2 bg-white/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-gray-200 shadow-sm animate-in fade-in slide-in-from-top-4 duration-1000">
-        <span className="bg-indigo-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase">New</span>
+        <span className="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase">New</span>
         <span className="text-xs font-medium text-gray-600">Introducing Gemini 3 Invoicing</span>
         <ArrowUp size={12} className="text-gray-400 rotate-45" />
       </div>
 
       {/* Greeting */}
-      <h1 className="text-5xl md:text-7xl font-bold text-gray-900 text-center tracking-tight animate-in fade-in slide-in-from-bottom-4 duration-700">
-        What's on your mind,<br />
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">Smart Biller?</span>
+      <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 text-center tracking-tight animate-in fade-in slide-in-from-bottom-4 duration-700">
+        What would you like to <br />
+        <GradientText className="font-black italic">invoice</GradientText> today?
       </h1>
 
       {/* Main Input Pill */}
       <div className="w-full max-w-3xl relative group z-20">
         <form 
           onSubmit={handleSend}
-          className={`bg-white rounded-[2.5rem] border-2 transition-all duration-300 p-2 pl-4 flex items-center gap-2 shadow-2xl shadow-indigo-100/50 ${
-            isLoading ? 'border-indigo-400' : 'border-gray-100 group-hover:border-indigo-200'
+          className={`bg-white rounded-[2.5rem] border-2 transition-all duration-300 p-2 pl-4 flex items-center gap-2 shadow-2xl shadow-emerald-100/50 ${
+            isLoading ? 'border-emerald-400' : 'border-gray-100 group-hover:border-emerald-200'
           }`}
         >
           {/* Plus Action Button */}
@@ -101,7 +102,7 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
               type="button"
               onClick={() => { setShowOptions(!showOptions); setShowTemplatePicker(false); }}
               className={`w-12 h-12 flex items-center justify-center rounded-full transition-all ${
-                showOptions ? 'bg-indigo-600 text-white' : 'text-gray-400 hover:text-indigo-600 hover:bg-indigo-50'
+                showOptions ? 'bg-emerald-600 text-white' : 'text-gray-400 hover:text-emerald-600 hover:bg-emerald-50'
               }`}
             >
               <Plus size={24} className={showOptions ? 'rotate-45 transition-transform' : 'transition-transform'} />
@@ -112,17 +113,17 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
                 <button 
                   type="button"
                   onClick={() => { onScanClick(); setShowOptions(false); }}
-                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-indigo-50 rounded-xl text-sm font-bold text-gray-700 transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-emerald-50 rounded-xl text-sm font-bold text-gray-700 transition-colors"
                 >
-                  <ImageIcon size={18} className="text-indigo-600" />
+                  <ImageIcon size={18} className="text-emerald-600" />
                   Scan Image
                 </button>
                 <button 
                   type="button"
                   onClick={() => { onScanClick(); setShowOptions(false); }}
-                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-indigo-50 rounded-xl text-sm font-bold text-gray-700 transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-emerald-50 rounded-xl text-sm font-bold text-gray-700 transition-colors"
                 >
-                  <Layout size={18} className="text-purple-600" />
+                  <Layout size={18} className="text-emerald-600" />
                   Browse Templates
                 </button>
               </div>
@@ -145,8 +146,8 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
                 onClick={() => { setShowTemplatePicker(!showTemplatePicker); setShowOptions(false); }}
                 className={`hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition-all ${
                   showTemplatePicker 
-                    ? 'bg-indigo-600 text-white border-indigo-600' 
-                    : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-indigo-300'
+                    ? 'bg-emerald-600 text-white border-emerald-600' 
+                    : 'bg-gray-50 text-gray-500 border-gray-100 hover:border-emerald-300'
                 }`}
                >
                  <Layout size={14} />
@@ -160,8 +161,8 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
                        key={opt.id}
                        type="button"
                        onClick={() => { onTemplateSelect(opt.id); setShowTemplatePicker(false); }}
-                       className={`w-full flex items-center justify-between gap-3 px-4 py-3 hover:bg-indigo-50 rounded-xl text-sm font-bold transition-colors ${
-                         selectedTemplateId === opt.id ? 'text-indigo-600' : 'text-gray-700'
+                       className={`w-full flex items-center justify-between gap-3 px-4 py-3 hover:bg-emerald-50 rounded-xl text-sm font-bold transition-colors ${
+                         selectedTemplateId === opt.id ? 'text-emerald-600' : 'text-gray-700'
                        }`}
                      >
                        {opt.label}
@@ -172,7 +173,7 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
                )}
              </div>
              
-             <button type="button" className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-colors">
+             <button type="button" className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-full transition-colors">
                <Mic size={20} />
              </button>
 
@@ -180,7 +181,7 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
                 type="submit"
                 disabled={!input.trim() || isLoading}
                 className={`w-12 h-12 flex items-center justify-center rounded-full transition-all ${
-                  input.trim() ? 'bg-indigo-600 text-white shadow-lg' : 'bg-gray-100 text-gray-400'
+                  input.trim() ? 'bg-emerald-600 text-white shadow-lg' : 'bg-gray-100 text-gray-400'
                 } ${isLoading ? 'animate-pulse' : ''}`}
              >
                {isLoading ? <Loader2 size={24} className="animate-spin" /> : <ArrowUp size={24} />}
@@ -195,7 +196,7 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
               key={idx}
               type="button"
               onClick={() => setInput(s)}
-              className="px-4 py-1.5 bg-white border border-gray-100 rounded-full text-xs font-bold text-gray-500 hover:border-indigo-300 hover:text-indigo-600 transition-all shadow-sm"
+              className="px-4 py-1.5 bg-white border border-gray-100 rounded-full text-xs font-bold text-gray-500 hover:border-emerald-300 hover:text-emerald-600 transition-all shadow-sm"
             >
               {s}
             </button>

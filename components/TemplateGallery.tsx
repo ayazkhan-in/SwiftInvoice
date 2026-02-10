@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { InvoiceData } from '../types';
 import { Layout, FileText, Palette, ChevronRight } from 'lucide-react';
@@ -7,9 +6,9 @@ const TEMPLATES: { id: string, name: string, desc: string, icon: any, color: str
   {
     id: 'modern',
     name: 'Modern Corporate',
-    desc: 'Clean typography with indigo accents, perfect for tech and creative agencies.',
+    desc: 'Clean typography with emerald accents, perfect for tech and creative agencies.',
     icon: Layout,
-    color: 'bg-indigo-50 text-indigo-600',
+    color: 'bg-emerald-50 text-emerald-600',
     data: {
       vendorName: 'Creative Bloom Inc.',
       vendorAddress: '123 Pixel Way, San Francisco, CA',
@@ -25,7 +24,7 @@ const TEMPLATES: { id: string, name: string, desc: string, icon: any, color: str
     name: 'Minimal Freelance',
     desc: 'Simple, elegant, and space-efficient for independent professionals.',
     icon: FileText,
-    color: 'bg-purple-50 text-purple-600',
+    color: 'bg-green-50 text-green-600',
     data: {
       vendorName: 'John Doe Consulting',
       vendorAddress: '45 Freelance St, Austin, TX',
@@ -41,7 +40,7 @@ const TEMPLATES: { id: string, name: string, desc: string, icon: any, color: str
     name: 'Classic Law',
     desc: 'Traditional layout with structured borders for legal and medical services.',
     icon: Palette,
-    color: 'bg-emerald-50 text-emerald-600',
+    color: 'bg-emerald-100 text-emerald-800',
     data: {
       vendorName: 'Smith & Associates LLP',
       vendorAddress: '789 Justice Blvd, Chicago, IL',
@@ -87,14 +86,14 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({ onSelect }) =>
         <div 
           key={t.id}
           onClick={() => handleSelect(t)}
-          className="group cursor-pointer bg-white rounded-[2.5rem] border border-gray-100 p-8 shadow-sm hover:shadow-2xl hover:border-indigo-100 transition-all active:scale-95"
+          className="group cursor-pointer bg-white rounded-[2.5rem] border border-gray-100 p-8 shadow-sm hover:shadow-2xl hover:border-emerald-100 transition-all active:scale-95"
         >
           <div className={`w-14 h-14 ${t.color} rounded-[1.25rem] flex items-center justify-center mb-6 transition-all group-hover:scale-110`}>
             <t.icon size={28} />
           </div>
           <h3 className="text-xl font-black text-gray-900 mb-2 tracking-tight flex items-center justify-between">
             {t.name}
-            <ChevronRight size={18} className="text-gray-200 group-hover:text-indigo-400 transition-colors" />
+            <ChevronRight size={18} className="text-gray-200 group-hover:text-emerald-400 transition-colors" />
           </h3>
           <p className="text-sm text-gray-500 mb-8 font-medium line-clamp-2">{t.desc}</p>
           <div className="w-full h-40 bg-gray-50 rounded-2xl border border-dashed border-gray-200 flex flex-col items-center justify-center text-xs text-gray-300 font-black uppercase tracking-widest gap-2">

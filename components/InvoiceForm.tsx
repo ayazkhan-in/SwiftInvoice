@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { InvoiceData, LineItem } from '../types';
 import { Trash2, Plus, Download } from 'lucide-react';
@@ -49,7 +48,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
         </div>
         <button
           onClick={onExport}
-          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-2xl font-bold transition-all shadow-xl shadow-indigo-100 active:scale-95"
+          className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-2xl font-bold transition-all shadow-xl shadow-emerald-100 active:scale-95"
         >
           <Download size={18} />
           Export to Word
@@ -63,7 +62,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
             type="text"
             value={data.invoiceNumber}
             onChange={(e) => handleFieldChange('invoiceNumber', e.target.value)}
-            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white text-gray-900 font-medium transition-all outline-none"
+            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white text-gray-900 font-medium transition-all outline-none"
           />
         </div>
         <div className="space-y-1">
@@ -72,7 +71,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
             type="text"
             value={data.date}
             onChange={(e) => handleFieldChange('date', e.target.value)}
-            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white text-gray-900 font-medium transition-all outline-none"
+            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white text-gray-900 font-medium transition-all outline-none"
           />
         </div>
         <div className="space-y-1">
@@ -81,7 +80,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
             type="text"
             value={data.dueDate}
             onChange={(e) => handleFieldChange('dueDate', e.target.value)}
-            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white text-gray-900 font-medium transition-all outline-none"
+            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white text-gray-900 font-medium transition-all outline-none"
           />
         </div>
       </div>
@@ -94,13 +93,13 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
             placeholder="Your Business Name"
             value={data.vendorName}
             onChange={(e) => handleFieldChange('vendorName', e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 text-gray-900 font-semibold outline-none"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-semibold outline-none"
           />
           <textarea
             placeholder="Business Address"
             value={data.vendorAddress}
             onChange={(e) => handleFieldChange('vendorAddress', e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 text-gray-900 outline-none"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 text-gray-900 outline-none"
             rows={2}
           />
         </div>
@@ -111,13 +110,13 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
             placeholder="Client Name"
             value={data.clientName}
             onChange={(e) => handleFieldChange('clientName', e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 text-gray-900 font-semibold outline-none"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 text-gray-900 font-semibold outline-none"
           />
           <textarea
             placeholder="Client Address"
             value={data.clientAddress}
             onChange={(e) => handleFieldChange('clientAddress', e.target.value)}
-            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 text-gray-900 outline-none"
+            className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-500 text-gray-900 outline-none"
             rows={2}
           />
         </div>
@@ -182,7 +181,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
         </table>
         <button
           onClick={addItem}
-          className="mt-6 flex items-center gap-2 text-indigo-600 hover:bg-indigo-50 px-4 py-2 rounded-xl text-sm font-bold transition-all"
+          className="mt-6 flex items-center gap-2 text-emerald-600 hover:bg-emerald-50 px-4 py-2 rounded-xl text-sm font-bold transition-all"
         >
           <Plus size={16} />
           Add New Line Item
@@ -206,7 +205,7 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onChange, onExpo
             />
           </div>
         </div>
-        <div className="flex justify-between w-72 text-2xl font-black text-indigo-600 pt-4 border-t border-gray-50 mt-2">
+        <div className="flex justify-between w-72 text-2xl font-black text-emerald-600 pt-4 border-t border-gray-50 mt-2">
           <span>Total</span>
           <span className="font-mono">{data.currency} {((data.subtotal || 0) + (data.tax || 0)).toFixed(2)}</span>
         </div>

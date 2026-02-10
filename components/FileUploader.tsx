@@ -1,4 +1,3 @@
-
 import React, { useRef, useState } from 'react';
 import { Upload, FileText, Image as ImageIcon } from 'lucide-react';
 
@@ -48,8 +47,8 @@ export const FileUploader: React.FC<FileUploaderProps> = ({ onFileSelect, isProc
       onDrop={handleDrop}
       className={`relative w-full max-w-2xl mx-auto min-h-[400px] border-2 border-dashed rounded-3xl flex flex-col items-center justify-center p-12 transition-all duration-300 cursor-pointer ${
         isDragging 
-          ? 'border-indigo-500 bg-indigo-50/50' 
-          : 'border-gray-200 bg-white hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-50'
+          ? 'border-emerald-500 bg-emerald-50/50' 
+          : 'border-gray-200 bg-white hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-50'
       } ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
       onClick={triggerInput}
     >
@@ -61,7 +60,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({ onFileSelect, isProc
         className="hidden"
       />
       
-      <div className="w-20 h-20 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-indigo-500">
+      <div className="w-20 h-20 bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 text-emerald-500">
         <Upload size={32} />
       </div>
       
@@ -84,8 +83,8 @@ export const FileUploader: React.FC<FileUploaderProps> = ({ onFileSelect, isProc
       </div>
 
       {isDragging && (
-        <div className="absolute inset-0 bg-indigo-600/10 flex items-center justify-center rounded-3xl backdrop-blur-[2px]">
-          <div className="bg-white px-6 py-3 rounded-xl shadow-2xl text-indigo-600 font-bold flex items-center gap-2 animate-bounce">
+        <div className="absolute inset-0 bg-emerald-600/10 flex items-center justify-center rounded-3xl backdrop-blur-[2px]">
+          <div className="bg-white px-6 py-3 rounded-xl shadow-2xl text-emerald-600 font-bold flex items-center gap-2 animate-bounce">
             <Upload size={20} />
             Drop it here!
           </div>

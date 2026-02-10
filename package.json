@@ -14,7 +14,10 @@
     "lucide-react": "^0.563.0",
     "@google/genai": "^1.40.0",
     "file-saver": "^2.0.5",
-    "docx": "^9.5.1"
+    "docx": "^9.5.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.4",
+    "motion": "^12.34.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

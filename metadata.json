@@ -1,0 +1,7 @@
+{
+  "name": "SwiftInvoice AI",
+  "description": "An intelligent invoice processing system that converts invoice images into structured data and professional Word documents using Gemini AI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

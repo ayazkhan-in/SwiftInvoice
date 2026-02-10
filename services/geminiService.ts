@@ -50,7 +50,7 @@ export async function extractInvoiceData(base64Image: string, mimeType: string):
             },
           },
           {
-            text: "Extract all relevant details from this invoice image into a structured JSON format. Ensure all amounts are numeric. If a field is not found, provide an empty string or 0 as appropriate.",
+            text: "Extract all relevant details from this invoice image into a structured JSON format. Ensure all amounts are numeric.",
           },
         ],
       },
@@ -59,14 +59,29 @@ export async function extractInvoiceData(base64Image: string, mimeType: string):
         responseSchema: INVOICE_SCHEMA,
       },
     });
-
-    if (!response.text) {
-      throw new Error("No data extracted from the invoice image.");
-    }
-
-    return JSON.parse(response.text) as InvoiceData;
+    return JSON.parse(response.text!) as InvoiceData;
   } catch (error) {
     console.error("Gemini Extraction Error:", error);
+    throw error;
+  }
+}
+
+export async function generateInvoiceFromPrompt(prompt: string, context: any): Promise<InvoiceData> {
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-3-flash-preview',
+      contents: `Create an invoice JSON based on this request: "${prompt}". 
+      Current Date: ${new Date().toLocaleDateString()}.
+      Contextual info (existing clients/products): ${JSON.stringify(context)}.
+      If some fields are missing, make logical assumptions (e.g., invoice number sequence, 30-day due date).`,
+      config: {
+        responseMimeType: "application/json",
+        responseSchema: INVOICE_SCHEMA,
+      },
+    });
+    return JSON.parse(response.text!) as InvoiceData;
+  } catch (error) {
+    console.error("Gemini Generation Error:", error);
     throw error;
   }
 }

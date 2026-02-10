@@ -129,18 +129,25 @@ export async function generateInvoiceWordDoc(data: InvoiceData) {
   }
 }
 
-function createHeaderCell(text: string, alignment = AlignmentType.LEFT) {
+// Fix: Use any for the alignment parameter to avoid "refers to a value but is being used as a type" error
+function createHeaderCell(text: string, alignment: any = AlignmentType.LEFT) {
   return new TableCell({
-    children: [new Paragraph({ text, bold: true, alignment })],
+    children: [
+      new Paragraph({
+        children: [new TextRun({ text, bold: true })],
+        alignment: alignment,
+      }),
+    ],
     shading: { fill: "f3f4f6" },
     verticalAlign: VerticalAlign.CENTER,
     margins: { top: 100, bottom: 100, left: 100, right: 100 },
   });
 }
 
-function createCell(text: string, alignment = AlignmentType.LEFT) {
+// Fix: Use any for the alignment parameter to avoid "refers to a value but is being used as a type" error
+function createCell(text: string, alignment: any = AlignmentType.LEFT) {
   return new TableCell({
-    children: [new Paragraph({ text, alignment })],
+    children: [new Paragraph({ text, alignment: alignment })],
     verticalAlign: VerticalAlign.CENTER,
     margins: { top: 100, bottom: 100, left: 100, right: 100 },
     borders: {

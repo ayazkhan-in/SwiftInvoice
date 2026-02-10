@@ -7,6 +7,7 @@ export interface LineItem {
 }
 
 export interface InvoiceData {
+  id?: string;
   invoiceNumber: string;
   date: string;
   dueDate: string;
@@ -21,14 +22,35 @@ export interface InvoiceData {
   total: number;
   currency: string;
   notes: string;
+  templateId?: string;
+}
+
+export interface Client {
+  id: string;
+  name: string;
+  address: string;
+  email: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
 }
 
 export enum AppState {
   IDLE = 'IDLE',
-  UPLOADING = 'UPLOADING',
   PROCESSING = 'PROCESSING',
   REVIEWING = 'REVIEWING',
   GENERATING = 'GENERATING',
   COMPLETED = 'COMPLETED',
   ERROR = 'ERROR'
+}
+
+export type ViewType = 'DASHBOARD' | 'INVOICES' | 'CLIENTS' | 'PRODUCTS' | 'TEMPLATES' | 'AI_ASSISTANT';
+
+export interface ChatMessage {
+  role: 'user' | 'model';
+  text: string;
 }

@@ -85,7 +85,8 @@ export const AIChatAssistant: React.FC<AIChatAssistantProps> = ({
       {/* Greeting */}
       <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 text-center tracking-tight animate-in fade-in slide-in-from-bottom-4 duration-700">
         What would you like to <br />
-        <GradientText className="font-black italic">invoice</GradientText> today?
+        <GradientText className="font-black italic mx-1">invoice</GradientText>
+        <span className="ml-1">today?</span>
       </h1>
 
       {/* Main Input Pill */}
